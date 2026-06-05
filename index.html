@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delicias del Ayer | Sabores que traen recuerdos</title>
+  
+  <!-- Tailwind CSS via CDN with fully enabled official plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,aspect-ratio"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              light: '#FCF7F2',
+              dark: '#F5EAE0',
+              DEFAULT: '#FCF7F2'
+            },
+            coffee: {
+              light: '#7E6365',
+              DEFAULT: '#4A3537',
+              dark: '#2A1D1E'
+            },
+            roseCustom: {
+              light: '#FCECEE',
+              DEFAULT: '#FBDADB',
+              dark: '#70585B'
+            },
+            mintCustom: {
+              light: '#F0F9F9',
+              DEFAULT: '#E1F2F2',
+              dark: '#3B6568'
+            },
+            goldCustom: '#D6973E',
+            greenCustom: '#37A174'
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Style Rules -->
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="bg-cream text-coffee font-reading antialiased selection:bg-roseCustom selection:text-roseCustom-dark">
+
+  <!-- TOP NAV BAR BARRA DE NAVEGACIÓN -->
+  <header class="sticky top-0 z-50 bg-cream-light/85 backdrop-blur-md border-b border-[#F5EAE0]">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 h-20 flex justify-between items-center">
+      
+      <!-- Logotipo Elegante -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full bg-roseCustom flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform">
+          <!-- Custom Vector Cake Roll Icons -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-roseCustom-dark w-full h-full"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-heading-serif text-lg md:text-xl font-extrabold tracking-tight text-coffee">Delicias del Ayer</span>
+          <span class="text-[9px] font-bold uppercase tracking-widest text-coffee-light -mt-1 hidden sm:block">Artesanía Dulce, Bucaramanga</span>
+        </div>
+      </a>
+
+      <!-- Center navigation links -->
+      <nav class="hidden md:flex items-center gap-8 font-heading-sans text-sm font-bold tracking-wide">
+        <a href="#inicio" class="navbar-link text-coffee-light hover:text-coffee transition-colors py-1">Inicio</a>
+        <a href="#creaciones" class="navbar-link text-coffee-light hover:text-coffee transition-colors py-1">Nuestras Creaciones</a>
+        <a href="#historia" class="navbar-link text-coffee-light hover:text-coffee transition-colors py-1">Nuestra Tradición</a>
+        <a href="#opiniones" class="navbar-link text-coffee-light hover:text-coffee transition-colors py-1">Opiniones</a>
+      </nav>
+
+      <!-- Right dynamic controls -->
+      <div class="flex items-center gap-4">
+        
+        <!-- Live Open indicator badge -->
+        <div id="store-status-navbar" class="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F4EA] text-[#137333] text-xs font-semibold cursor-help" title="Cargando estado actual...">
+          <span class="w-2 h-2 rounded-full bg-[#137333] animate-pulse"></span> Abierto Ahora
+        </div>
+
+        <!-- Favorites button -->
+        <button id="fav-button" class="relative p-2.5 rounded-full hover:bg-roseCustom-light text-roseCustom-dark transition-colors" aria-label="Favoritos">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span id="fav-badge" class="absolute -top-1 -right-1 bg-roseCustom-dark text-white text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center border-2 border-cream hidden">0</span>
+        </button>
+
+        <!-- Shopping cart button -->
+        <button id="cart-button" class="relative p-2.5 rounded-full hover:bg-mintCustom text-mintCustom-dark transition-colors" aria-label="Carrito de Compras">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span id="cart-badge" class="absolute -top-1 -right-1 bg-mintCustom-dark text-white text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center border-2 border-cream hidden">0</span>
+        </button>
+
+        <!-- Mobile menu toggle button -->
+        <button id="menu-toggle" class="md:hidden p-2.5 rounded-full hover:bg-[#F5EAE0] text-coffee transition-colors" aria-label="Menu principal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SIDENAV BARRA LATERAL MÓVIL OVERLAY -->
+  <div id="side-nav-overlay" class="fixed inset-0 bg-coffee/40 backdrop-blur-sm z-[55] hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="side-nav" class="fixed inset-y-0 right-0 w-80 bg-cream-light border-l border-[#F5EAE0] z-[60] transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col p-6">
+    <div class="flex justify-between items-center mb-8 border-b border-[#F5EAE0] pb-4">
+      <div class="flex flex-col">
+        <span class="font-heading-serif text-lg font-extrabold text-coffee">Delicias del Ayer</span>
+        <span class="text-[9px] font-bold uppercase tracking-wider text-coffee-light">Sabores Tradicionales</span>
+      </div>
+      <button id="menu-close" class="p-2 rounded-full hover:bg-[#F5EAE0] text-coffee transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-3 font-heading-sans text-sm font-bold tracking-wide">
+      <a href="#inicio" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-[#F5EAE0] transition-colors text-coffee">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="opacity-75"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Inicio
+      </a>
+      <a href="#creaciones" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-[#F5EAE0] transition-colors text-coffee">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="opacity-75"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+        Nuestras Creaciones
+      </a>
+      <a href="#historia" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-[#F5EAE0] transition-colors text-coffee">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="opacity-75"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
+        Nuestra Tradición
+      </a>
+      <a href="#opiniones" class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-[#F5EAE0] transition-colors text-coffee">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="opacity-75"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Opiniones
+      </a>
+    </nav>
+    <div class="mt-auto pt-6 border-t border-[#F5EAE0] text-center">
+      <p class="text-xs text-coffee-light font-semibold mb-3">¿Prefieres ordenar a domicilio?</p>
+      <a href="tel:+576076451234" class="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-[#70585B] text-white font-bold hover:bg-[#5C484B] transition-colors text-sm shadow-md">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone-call"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Llamar a la Tienda
+      </a>
+    </div>
+  </aside>
+
+  <!-- HERO SECTION CON ESTRUCTURA EN ESPEJO (MIRROR TEMPLATE) -->
+  <section id="inicio" class="relative min-h-[90vh] flex items-center pt-8 pb-16 overflow-hidden bg-[#FCF7F2]">
+    
+    <!-- Background cream texture decoration elements -->
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-roseCustom/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-12 right-12 w-96 h-96 bg-mintCustom/30 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6 md:px-12 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+      
+      <!-- Left side text content -->
+      <div class="text-left flex flex-col justify-center order-2 lg:order-1">
+        
+        <span class="font-heading-sans text-xs md:text-sm font-bold tracking-[0.25em] text-roseCustom-dark uppercase mb-4 block">
+          🌸 Artesanía dulce desde 1954
+        </span>
+        
+        <h1 class="font-heading-serif text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-coffee leading-[1.12] mb-6">
+          Sabores que traen <br class="hidden md:inline"><span class="italic text-roseCustom-dark">recuerdos</span>
+        </h1>
+        
+        <p class="font-reading text-base md:text-lg text-coffee-light leading-relaxed mb-8 max-w-lg">
+          Disfruta el sabor auténtico de la repostería artesanal santandereana. Cada bocado rescata las recetas de la abuela Elena y el legado de nuestra historia familiar en Bucaramanga.
+        </p>
+        
+        <!-- Curved Stylized buttons layout -->
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#creaciones" class="inline-flex items-center justify-center px-8 py-4 bg-[#70585B] text-white font-heading-sans font-bold text-base rounded-full hover:bg-[#5C484B] hover:scale-[1.02] transform transition-all shadow-md hover:shadow-lg">
+            Explorar el Catálogo
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="ml-2 lucide lucide-chevron-right"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="#historia" class="inline-flex items-center justify-center px-8 py-4 bg-[#F5EAE0] text-coffee hover:bg-[#EBDDD0] font-heading-sans font-bold text-base rounded-full hover:scale-[1.02] transform transition-all border border-[#4A3537]/10 transition-colors">
+            Nuestra Tradición
+          </a>
+        </div>
+      </div>
+
+      <!-- Right side product layout -->
+      <div class="relative order-1 lg:order-2 flex justify-center lg:justify-end">
+        <div class="relative w-full max-w-md lg:max-w-lg select-none">
+          
+          <!-- Outer border decorative outline frame -->
+          <div class="absolute -inset-4 border border-[#70585B]/10 rounded-pronounce z-0"></div>
+
+          <!-- Highlight Product Image with highly rounded corners -->
+          <div class="rounded-pronounce overflow-hidden shadow-2xl relative z-10 border-4 border-cream-light aspect-[4/3] md:aspect-square">
+            <img 
+              src="./src/assets/images/milhoja_hero_1780593710313.png" 
+              alt="Milhoja de la Casa de Delicias del Ayer" 
+              class="w-full h-full object-cover brightness-100 scale-100 hover:scale-[1.03] transition-transform duration-700 pointer-events-none"
+            >
+          </div>
+
+          <!-- Highly polished Floating Badge on the bottom-right corner -->
+          <div class="absolute bottom-6 right-6 lg:-right-4 z-20 bg-cream-light border-2 border-roseCustom rounded-2xl p-4 shadow-xl floating-badge max-w-[210px] flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-roseCustom flex items-center justify-center text-roseCustom-dark flex-shrink-0 animate-bounce">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="text-roseCustom-dark"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div>
+              <p class="text-[10px] font-heading-sans font-bold text-roseCustom-dark uppercase tracking-widest leading-none mb-1">Favorito del Mes</p>
+              <h3 class="font-heading-serif text-sm font-extrabold text-coffee leading-tight">Milhoja de la Casa</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN "NUESTRAS CREACIONES" (PRODUCT CATALOG) -->
+  <section id="creaciones" class="py-20 md:py-28 px-6 md:px-12 max-w-7xl mx-auto border-t border-[#F5EAE0]">
+    
+    <!-- Section Title header block -->
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span class="text-xs font-bold text-roseCustom-dark uppercase tracking-[0.25em] mb-3 block">Recetas Únicas</span>
+      <h2 class="font-heading-serif text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-coffee mb-4">
+        Nuestras Creaciones
+      </h2>
+      <p class="font-reading text-base text-coffee-light leading-relaxed">
+        Artesanía pura en cada bocado, cocinados fresca y diariamente usando insumos selectos y un espíritu repostero legendario.
+      </p>
+    </div>
+
+    <!-- Active Filters Interface Container layout and organic sugar free toggle -->
+    <div class="flex flex-col md:flex-row justify-between items-center gap-6 mb-12 border-b border-[#F5EAE0] pb-8">
+      
+      <!-- Category selection pill-buttons -->
+      <div id="category-pills" class="flex flex-wrap items-center justify-center gap-2.5">
+        <button data-category="all" class="filter-btn px-6 py-2.5 rounded-full font-heading-sans font-bold text-xs tracking-wider uppercase transition-all bg-[#70585B] text-white shadow-md">
+          Todos los Postres
+        </button>
+        <button data-category="frio" class="filter-btn px-6 py-2.5 rounded-full font-heading-sans font-bold text-xs tracking-wider uppercase transition-all bg-[#F5EAE0] text-[#4A3537] hover:bg-[#EBDDD0]">
+          Postres Fríos
+        </button>
+        <button data-category="caliente" class="filter-btn px-6 py-2.5 rounded-full font-heading-sans font-bold text-xs tracking-wider uppercase transition-all bg-[#F5EAE0] text-[#4A3537] hover:bg-[#EBDDD0]">
+          Postres Calientes
+        </button>
+      </div>
+
+      <!-- Customized Green organic "Sin Azúcar" Toggle switch slider -->
+      <div class="flex items-center gap-3">
+        <span class="text-xs font-heading-sans font-extrabold tracking-wider text-coffee uppercase">Sin Azúcar Añadido</span>
+        <label class="relative inline-flex items-center cursor-pointer select-none">
+          <input type="checkbox" id="sugar-filter" class="sr-only toggle-switch-peer">
+          <div class="w-11 h-6 bg-[#F5EAE0] rounded-full transition-colors duration-300 toggle-switch-bg flex items-center p-0.5">
+            <div class="w-5 h-5 bg-white rounded-full transition-transform duration-300 transform toggle-switch-circle shadow-md"></div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Product Display Grid Layout -->
+    <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Card Item 1: Mousse de Frutos Rojos -->
+      <article data-type="frio" data-sugar="sin-azucar" class="catalog-item bg-cream-light border border-[#F5EAE0] rounded-card overflow-hidden hover-card-effect flex flex-col">
+        <div class="h-68 relative overflow-hidden group">
+          <img 
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSu1hFbFZjYxQxCoUXH2xC9D5Ctge6cxqQgkcfWritrPRX495cgKo_F87cmh9P7VCxx72ehoQzGhammh-H62ZRoQqTmTH9a8doK4hlat2yuykr1NrAu5XvWQDRoH2VXTxyJ8ncHRrQ39pN9Vaz997ySQbo0JDgbeYZl31v5WqyWeOdLlw5cJDJPOZJ91eK9uC01LtiXyZxbDbO8QRkej6zZ6xdSjSDDr8tMTYU32_5Fd6-eq9l2gbGntN_rawMTiKLm-62F0mLNk0" 
+            alt="Mousse de Frutos Rojos" 
+            class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-500"
+          >
+          <span class="absolute top-4 left-4 bg-mintCustom text-mintCustom-dark text-[10px] font-heading-sans font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm">
+            Equilibrado & Sin Azúcar
+          </span>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <h3 class="font-heading-serif text-xl font-bold text-coffee mb-2">Mousse de Frutos Rojos</h3>
+          <p class="font-reading text-sm text-coffee-light leading-relaxed mb-6 flex-grow">
+            Capas cremosas y frescas elaboradas con bayas y frambuesas de alta montaña de Santander. Endulzado naturalmente.
+          </p>
+          <div class="flex items-center justify-between border-t border-[#F5EAE0] pt-4 mt-auto">
+            <span class="font-heading-serif text-lg font-extrabold text-[#70585B]">$12.500 COP</span>
+            <div class="flex gap-2">
+              <button data-item="Mousse de Frutos Rojos" class="btn-add-favorite p-2.5 rounded-full bg-[#FDF9F5] border border-[#FGDEDB]/20 text-[#D6973E] hover:scale-105 transition-all shadow-sm" aria-label="Añadir a favoritos">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </button>
+              <button data-item="Mousse de Frutos Rojos" class="btn-add-to-cart flex items-center justify-center gap-2 bg-[#70585B] text-white font-heading-sans font-bold text-xs py-2.5 px-4 rounded-xl hover:bg-[#5C484B] transition-colors shadow-sm">
+                Añadir al Carrito
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card Item 2: Tiramisú de la Abuela -->
+      <article data-type="frio" data-sugar="azucar" class="catalog-item bg-cream-light border border-[#F5EAE0] rounded-card overflow-hidden hover-card-effect flex flex-col">
+        <div class="h-68 relative overflow-hidden group">
+          <img 
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_2wxVmGurv46jiXeUpz-C-5NnuQrzLuKcntnnC2w1V-gfYN6OSY-kafx0n2WYQOwEV3s2F1tvJkSIKiDTcLFIzX93sPMiHpw1qyq71ApaLgG7wmigwT5r6iNtfSuLcRW1sMd8vU4e5ORTbJ-49KX1Lgc8pkCBuQZ0hvCGSMywHwdJwZFaNYP5yBZGSog9ZL-hZPyRyFWr3yETsEoUHaN9iv9BzTxygFvebro_7o0mEsO4-LTYw6mAuWZViA-f-J_jcE6_qx9slKI" 
+            alt="Tiramisú de la Abuela" 
+            class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-500"
+          >
+          <span class="absolute top-4 left-4 bg-roseCustom text-roseCustom-dark text-[10px] font-heading-sans font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm">
+            Receta Legendaria
+          </span>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <h3 class="font-heading-serif text-xl font-bold text-coffee mb-2">Tiramisú de la Abuela</h3>
+          <p class="font-reading text-sm text-coffee-light leading-relaxed mb-6 flex-grow">
+            Nuestra versión clásica impregnada con el mejor café de origen de Santander, licor de café artesanal y mascarpone aireado.
+          </p>
+          <div class="flex items-center justify-between border-t border-[#F5EAE0] pt-4 mt-auto">
+            <span class="font-heading-serif text-lg font-extrabold text-[#70585B]">$14.000 COP</span>
+            <div class="flex gap-2">
+              <button data-item="Tiramisú de la Abuela" class="btn-add-favorite p-2.5 rounded-full bg-[#FDF9F5] border border-[#FGDEDB]/20 text-[#D6973E] hover:scale-105 transition-all shadow-sm" aria-label="Añadir a favoritos">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </button>
+              <button data-item="Tiramisú de la Abuela" class="btn-add-to-cart flex items-center justify-center gap-2 bg-[#70585B] text-white font-heading-sans font-bold text-xs py-2.5 px-4 rounded-xl hover:bg-[#5C484B] transition-colors shadow-sm">
+                Añadir al Carrito
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card Item 3: Volcán de Chocolate -->
+      <article data-type="caliente" data-sugar="azucar" class="catalog-item bg-cream-light border border-[#F5EAE0] rounded-card overflow-hidden hover-card-effect flex flex-col">
+        <div class="h-68 relative overflow-hidden group">
+          <img 
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_jig_0g_1v5R6PqPHDMWV_20zP4v_l5_q1ewp3wd0JJ8PdoKHaLovsT5OzWAT_g-zFS1dKGTjmrrkyZb2GhBLMPq24Y8h32Kia3NVGhex2n41Wvj5rtkJG3oGWYBtwfIKSbxCCwkADrbbVPO4Ev7IHj5mEfRqkLZtDWEdkN__yhsHyujOVJGbgWebchVJS5ba0iwkxDhNAxpT7yLBY9fMgJu08qqijasfKbhNvf08v722A9bKZKS3PV0hgkUIQEXUrkOrIz5rYhw" 
+            alt="Volcán de Chocolate" 
+            class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-500"
+          >
+          <span class="absolute top-4 left-4 bg-roseCustom text-roseCustom-dark text-[10px] font-heading-sans font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm">
+            Horneado al Instante
+          </span>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <h3 class="font-heading-serif text-xl font-bold text-coffee mb-2">Volcán de Chocolate</h3>
+          <p class="font-reading text-sm text-coffee-light leading-relaxed mb-6 flex-grow">
+            Bizcocho tierno de chocolate amargo 70% cacao con un centro líquido y caliente que fluye al corte. Servido con helado.
+          </p>
+          <div class="flex items-center justify-between border-t border-[#F5EAE0] pt-4 mt-auto">
+            <span class="font-heading-serif text-lg font-extrabold text-[#70585B]">$16.500 COP</span>
+            <div class="flex gap-2">
+              <button data-item="Volcán de Chocolate" class="btn-add-favorite p-2.5 rounded-full bg-[#FDF9F5] border border-[#FGDEDB]/20 text-[#D6973E] hover:scale-105 transition-all shadow-sm" aria-label="Añadir a favoritos">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </button>
+              <button data-item="Volcán de Chocolate" class="btn-add-to-cart flex items-center justify-center gap-2 bg-[#70585B] text-white font-heading-sans font-bold text-xs py-2.5 px-4 rounded-xl hover:bg-[#5C484B] transition-colors shadow-sm">
+                Añadir al Carrito
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card Item 4: Manzana con Canela -->
+      <article data-type="caliente" data-sugar="sin-azucar" class="catalog-item bg-cream-light border border-[#F5EAE0] rounded-card overflow-hidden hover-card-effect flex flex-col">
+        <div class="h-68 relative overflow-hidden group">
+          <img 
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCF1sMBevl_XIJqS50Vwj-3UtXOQQ0l9zSqYTuqUJ--zukhQ4wqFtQ75KiwolZYmgTgrNyrvewWOp_72p7fKSzUd4a82PIFLoFELYPjP83179G7KHcOh1KPC82_XBP120CL1l6KTxiq3kD9P-hwzXttoEvVUG4COtghPtbIFprxDYBaMbSB1EQsUz2bqWWg7qOSJlaj43amo9PY6G564W7MAZjN5BfUWMBPmw1ki5VTcWIqg3mVE-4T3oSuNpzSW0PdfVcd3uvXVCs" 
+            alt="Manzana Horneada con Canela" 
+            class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-500"
+          >
+          <span class="absolute top-4 left-4 bg-tertiary-container text-amber-800 text-[10px] font-heading-sans font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm" style="background-color: #FAF2E6;">
+            🐝 Endulzada con Miel
+          </span>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <h3 class="font-heading-serif text-xl font-bold text-coffee mb-2">Manzana con Canela</h3>
+          <p class="font-reading text-sm text-coffee-light leading-relaxed mb-6 flex-grow">
+            Manzanas tiernas asadas lentamente en sartén de gres con finas nueces pecanas, canela de Ceilán y miel de abejas orgánica.
+          </p>
+          <div class="flex items-center justify-between border-t border-[#F5EAE0] pt-4 mt-auto">
+            <span class="font-heading-serif text-lg font-extrabold text-[#70585B]">$11.200 COP</span>
+            <div class="flex gap-2">
+              <button data-item="Manzana con Canela" class="btn-add-favorite p-2.5 rounded-full bg-[#FDF9F5] border border-[#FGDEDB]/20 text-[#D6973E] hover:scale-105 transition-all shadow-sm" aria-label="Añadir a favoritos">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </button>
+              <button data-item="Manzana con Canela" class="btn-add-to-cart flex items-center justify-center gap-2 bg-[#70585B] text-white font-heading-sans font-bold text-xs py-2.5 px-4 rounded-xl hover:bg-[#5C484B] transition-colors shadow-sm">
+                Añadir al Carrito
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card Item 5: Milhoja de la Casa -->
+      <article data-type="frio" data-sugar="azucar" class="catalog-item bg-cream-light border border-[#F5EAE0] rounded-card overflow-hidden hover-card-effect flex flex-col">
+        <div class="h-68 relative overflow-hidden group">
+          <img 
+            src="./src/assets/images/milhoja_hero_1780593710313.png" 
+            alt="Milhoja de la Casa" 
+            class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-500"
+          >
+          <span class="absolute top-4 left-4 bg-roseCustom text-roseCustom-dark text-[10px] font-heading-sans font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm">
+            ⭐ Favorito del Mes
+          </span>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <h3 class="font-heading-serif text-xl font-bold text-coffee mb-2">Milhoja de la Casa</h3>
+          <p class="font-reading text-sm text-coffee-light leading-relaxed mb-6 flex-grow">
+            El tesoro dulce de nuestra mesa. Hojaldre caramelizado ultra crujiente, crema pastelera suave de vainilla natural y azúcar de nevado.
+          </p>
+          <div class="flex items-center justify-between border-t border-[#F5EAE0] pt-4 mt-auto">
+            <span class="font-heading-serif text-lg font-extrabold text-[#70585B]">$13.500 COP</span>
+            <div class="flex gap-2">
+              <button data-item="Milhoja de la Casa" class="btn-add-favorite p-2.5 rounded-full bg-[#FDF9F5] border border-[#FGDEDB]/20 text-[#D6973E] hover:scale-105 transition-all shadow-sm animate-pulse" aria-label="Añadir a favoritos">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </button>
+              <button data-item="Milhoja de la Casa" class="btn-add-to-cart flex items-center justify-center gap-2 bg-[#70585B] text-white font-heading-sans font-bold text-xs py-2.5 px-4 rounded-xl hover:bg-[#5C484B] transition-colors shadow-sm">
+                Añadir al Carrito
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SECCIÓN "NUESTRA HISTORIA" (HISTORY & TRADITION) -->
+  <section id="historia" class="py-20 md:py-28 bg-[#F5EAE0]/50 texturized-card relative">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      
+      <!-- Left side image with custom badge -->
+      <div class="relative flex justify-center">
+        <div class="relative w-full max-w-lg">
+          <div class="absolute -top-6 -left-6 w-36 h-36 bg-mintCustom rounded-full z-0 opacity-40"></div>
+          
+          <div class="rounded-3xl overflow-hidden shadow-2xl relative z-10 border border-white">
+            <img 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGF3PESX5ndHCYfT17_wKG6GmrmFG8hGYawwUV42qscWHtomDxgEEmnIUH080ZqHoFjaWdlea-avm4Aq6TOUqOPchtz2pf8ejPUAT97mmNcdm_ecXTn89b11SKxSnMym9G7db0dTO2KGWbkkx9kFKm0EgrkUfZRJoyD330VIF-St6qphQrwwgfXQHckrqu72svisAbj9qXavzu8A_SC6HQbnRs-SpPj9wOzuFuPh0ica0yBm-OOXjRD1cGJcVAp61WWTasWZFRviQ" 
+              alt="Tradición de pastelería antigua de Elena" 
+              class="w-full h-auto object-cover select-none pointer-events-none"
+            >
+          </div>
+          
+          <!-- Experience sticker floating badge inside history section -->
+          <div class="absolute -bottom-8 -right-4 z-20 bg-[#70585B] text-white rounded-2xl p-5 shadow-xl flex items-center gap-3">
+            <span class="text-3xl font-heading-serif">📜</span>
+            <div>
+              <p class="text-xl font-heading-serif font-extrabold leading-none mb-0.5">50+ Años</p>
+              <p class="text-[10px] font-heading-sans font-bold uppercase tracking-widest text-[#FBDADB] opacity-95">De Historia Compartida</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side story text content -->
+      <div class="flex flex-col justify-center">
+        <span class="text-xs font-bold text-roseCustom-dark uppercase tracking-[0.25em] mb-3 block">Nuestras Raíces</span>
+        <h2 class="font-heading-serif text-3xl md:text-4xl lg:text-5xl font-extrabold text-coffee leading-tight mb-6">
+          Tradición que perdura en Bucaramanga
+        </h2>
+        <div class="space-y-4 font-reading text-base md:text-lg text-coffee-light leading-relaxed mb-8">
+          <p>
+            Delicias del Ayer no es solo un taller repostero comercial; es el legado vivo de mi abuela Elena, quien comenzó a hornear en el corazón del centro histórico santandereano en la década de los cincuenta.
+          </p>
+          <p>
+            Cada mousse, tiramisú, volcán y milhoja que preparamos hoy ha sido transcrita y adaptada respetando con devoción los tradicionales tiempos de reposo y productos locales.
+          </p>
+          <blockquote class="font-heading-serif text-lg font-bold text-coffee italic border-l-4 border-roseCustom-dark pl-4 py-2 my-6">
+            "El secreto de la felicidad y el buen comer no reside únicamente en el azúcar, sino en la memoria dulce que despierta cada cucharada."
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORE DETAILS AND CURRENT COLOMBIAN HOUR DETAILS -->
+  <section class="bg-cream-light py-10 border-t border-b border-[#F5EAE0]">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col lg:flex-row justify-between items-center gap-8 text-center lg:text-left">
+      <div>
+        <h3 class="font-heading-serif text-lg font-extrabold text-coffee">Visítanos en Cabecera</h3>
+        <p class="text-sm text-coffee-light mt-1 font-medium">Carrera 33 # 45 - 20, Sector Comercial, Bucaramanga</p>
+      </div>
+      
+      <!-- Open Hours Table display grids -->
+      <div class="grid grid-cols-2 gap-x-8 gap-y-1 bg-[#FDF9F5] p-4 rounded-2xl border border-[#F5EAE0] text-xs">
+        <span class="text-coffee-light font-semibold text-right">Lunes a Sábado:</span>
+        <span class="text-coffee font-bold">8:00 AM - 9:00 PM</span>
+        <span class="text-coffee-light font-semibold text-right">Domingos:</span>
+        <span class="text-coffee font-bold">10:00 AM - 7:00 PM</span>
+      </div>
+
+      <!-- Realtime Open Hour Badge dynamically calculated -->
+      <div class="flex flex-col items-center">
+        <div id="store-status-badge" class="px-6 py-2.5 rounded-full font-bold text-sm inline-flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full"></span> Cargando horario...
+        </div>
+        <p class="text-[9px] mt-2 font-heading-sans font-extrabold text-coffee-light uppercase tracking-wider">Verificación conforme a la hora de Colombia</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN "TESTIMONIOS Y COMUNIDAD" (REVIEWS) -->
+  <section id="opiniones" class="py-20 md:py-28 px-6 md:px-12 max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span class="text-xs font-bold text-[#70585B] uppercase tracking-[0.25em] mb-3 block">Clientes Felices</span>
+      <h2 class="font-heading-serif text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-coffee mb-4">
+        Lo que dicen nuestros clientes
+      </h2>
+      <p class="font-reading text-base text-coffee-light">
+        La verdadera esencia de la repostería tradicional se mide a través del amor que reciben nuestros visitantes en cada postre.
+      </p>
+      <div class="mt-4 flex items-center justify-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#E6F4EA] text-[#137333] text-xs font-heading-sans font-bold uppercase tracking-wider border border-[#D0EED8] shadow-xs select-none">
+          <span class="w-2 h-2 rounded-full bg-[#137333] animate-pulse"></span>
+          Google Sheets DB Activa
+        </span>
+      </div>
+    </div>
+
+    <!-- Live Testimonials grid display -->
+    <div id="reviews-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+      
+      <!-- Testimonial card 1 -->
+      <div class="bg-cream-light p-6 md:p-8 rounded-3xl border border-[#F5EAE0]/50 shadow-sm transition-transform duration-300 hover:-translate-y-1">
+        <div class="flex text-[#D6973E] mb-4 gap-1">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="text-coffee"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="text-coffee"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="text-coffee"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="text-coffee"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="text-coffee"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="font-reading text-sm text-[#4A3537] mb-6 italic leading-relaxed">
+          "La milhoja de la casa es simplemente divina. Me recordó exactamente a las visitas de domingo con mis padres en Bucaramanga. Es crujiente, dulce y perfectamente balanceada."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-[#FCF7F2] border border-[#70585B]/20 flex items-center justify-center font-bold text-[#70585B] text-sm">MC</div>
+          <div>
+            <p class="font-heading-sans text-sm font-bold text-coffee">Mariana Castro</p>
+            <p class="text-[10px] text-coffee-light font-semibold tracking-wider uppercase">Cliente Verificado</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial card 2 -->
+      <div class="bg-cream-light p-6 md:p-8 rounded-3xl border border-[#F5EAE0]/50 shadow-sm transition-transform duration-300 hover:-translate-y-1">
+        <div class="flex text-[#D6973E] mb-4 gap-1">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="text-coffee"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="text-coffee"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="text-coffee"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="text-coffee"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="text-coffee"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="font-reading text-sm text-[#4A3537] mb-6 italic leading-relaxed">
+          "Increíble ver una opción sin azúcar en el catálogo de mousse de frutos rojos. No pierde nada de textura ni de riqueza, realmente se merecen las 5 estrellas."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-[#FCF7F2] border border-[#70585B]/20 flex items-center justify-center font-bold text-[#70585B] text-sm">JS</div>
+          <div>
+            <p class="font-heading-sans text-sm font-bold text-coffee">Jorge Suárez</p>
+            <p class="text-[10px] text-coffee-light font-semibold tracking-wider uppercase">Cliente Verificado</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial card 3 -->
+      <div class="bg-cream-light p-6 md:p-8 rounded-3xl border border-[#F5EAE0]/50 shadow-sm transition-transform duration-300 hover:-translate-y-1">
+        <div class="flex text-[#D6973E] mb-4 gap-1">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="text-coffee"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="text-coffee"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="text-coffee"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="text-coffee"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="text-coffee"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="font-reading text-sm text-[#4A3537] mb-6 italic leading-relaxed">
+          "El aroma a chocolate fundido y canela que se respira apenas entras al local de Cabecera es extraordinario. Calidad inigualable."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-[#FCF7F2] border border-[#70585B]/20 flex items-center justify-center font-bold text-[#70585B] text-sm">LV</div>
+          <div>
+            <p class="font-heading-sans text-sm font-bold text-coffee">Laura Vargas</p>
+            <p class="text-[10px] text-coffee-light font-semibold tracking-wider uppercase">Cliente Verificado</p>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <!-- Active review submission form with live-calculation script -->
+    <div class="max-w-3xl mx-auto bg-cream-dark/60 p-8 md:p-12 rounded-card border border-[#F5EAE0]">
+      <h3 class="font-heading-serif text-2xl font-extrabold text-coffee text-center mb-2">Cuéntanos tu experiencia</h3>
+      <p class="text-xs text-coffee-light text-center mb-8 font-semibold tracking-wide">Tu opinión ayuda a preservar las tradiciones dulces en Bucaramanga</p>
+      
+      <form id="review-form" class="space-y-6">
+        
+        <!-- Live Star Rating Selector wrapper -->
+        <div class="flex flex-col items-center justify-center gap-2 bg-[#FCF7F2]/40 py-3 rounded-2xl border border-[#F5EAE0] mb-4">
+          <span class="text-xs font-heading-sans font-bold uppercase tracking-wider text-coffee">¿Cuál es tu calificación?</span>
+          <div class="flex text-[#D6973E] gap-1 bg-[#FCF7F2]/90 p-2.5 rounded-full border border-[#F5EAE0]">
+            <svg data-star="1" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="interactive-star text-coffee"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg data-star="2" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="interactive-star text-coffee"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg data-star="3" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="interactive-star text-coffee"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg data-star="4" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="interactive-star text-coffee"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg data-star="5" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="interactive-star text-coffee"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block font-heading-sans text-xs font-bold text-coffee uppercase tracking-wider mb-2">Tu Nombre</label>
+            <input 
+              type="text" 
+              required 
+              placeholder="Ej. Manuel Benavides" 
+              class="w-full bg-[#FCF7F2]/80 border-2 border-[#F5EAE0] rounded-xl focus:border-[#70585B] focus:ring-[#70585B]/20 transition-all px-4 py-3 text-coffee font-medium shadow-sm leading-tight text-sm placeholder-coffee-light/60"
+            >
+          </div>
+          <div>
+            <label class="block font-heading-sans text-xs font-bold text-coffee uppercase tracking-wider mb-2">Correo de contacto (privado)</label>
+            <input 
+              type="email" 
+              required 
+              placeholder="manuel@gmail.com" 
+              class="w-full bg-[#FCF7F2]/80 border-2 border-[#F5EAE0] rounded-xl focus:border-[#70585B] focus:ring-[#70585B]/20 transition-all px-4 py-3 text-coffee font-medium shadow-sm leading-tight text-sm placeholder-coffee-light/60"
+            >
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-heading-sans text-xs font-bold text-coffee uppercase tracking-wider mb-2">Tu Comentario</label>
+          <textarea 
+            rows="4" 
+            required 
+            placeholder="¿Qué postre probaste y qué fue lo que más llamó tu atención?" 
+            class="w-full bg-[#FCF7F2]/80 border-2 border-[#F5EAE0] rounded-xl focus:border-[#70585B] focus:ring-[#70585B]/20 transition-all px-4 py-3 text-coffee font-medium shadow-sm leading-tight text-sm placeholder-coffee-light/60"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-4 bg-[#70585B] text-white font-heading-sans font-bold text-sm tracking-wider uppercase rounded-xl hover:bg-[#5C484B] active:scale-[0.99] transition-all shadow-md hover:shadow-lg">
+          Enviar Mi Reseña
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER SECCIÓN CONTACTO Y DERECHOS -->
+  <footer class="bg-cream-dark text-coffee py-16 px-6 md:px-12 border-t border-[#EBDDD0]">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+      
+      <!-- Footer identity column -->
+      <div class="col-span-1 md:col-span-2">
+        <h2 class="font-heading-serif text-2xl font-extrabold text-[#70585B] mb-4">Delicias del Ayer</h2>
+        <p class="font-reading text-sm text-coffee-light leading-relaxed mb-6 max-w-sm">
+          Rescatamos el valor de la dulzura tradicional a través de un riguroso compromiso con las recetas de antaño y la calidez en cada bocado.
+        </p>
+        
+        <!-- Social platforms custom links -->
+        <div class="flex gap-4">
+          <a href="#" class="p-2 rounded-full bg-[#FDF9F5] text-[#70585B] hover:bg-[#70585B] hover:text-white transition-colors shadow-sm" aria-label="Facebook">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" class="p-2 rounded-full bg-[#FDF9F5] text-[#70585B] hover:bg-[#70585B] hover:text-white transition-colors shadow-sm" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" r="5" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/></svg>
+          </a>
+          <a href="#" class="p-2 rounded-full bg-[#FDF9F5] text-[#70585B] hover:bg-[#70585B] hover:text-white transition-colors shadow-sm" aria-label="Twitter">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-twitter"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick links column -->
+      <div>
+        <h4 class="font-heading-sans text-xs font-bold uppercase tracking-wider text-[#70585B] mb-4">Navegación</h4>
+        <ul class="space-y-2 text-xs font-heading-sans font-bold">
+          <li><a href="#inicio" class="text-coffee hover:text-[#70585B] transition-colors py-1 block">Inicio</a></li>
+          <li><a href="#creaciones" class="text-coffee hover:text-[#70585B] transition-colors py-1 block">Nuestras Creaciones</a></li>
+          <li><a href="#historia" class="text-coffee hover:text-[#70585B] transition-colors py-1 block">Nuestra Tradición</a></li>
+          <li><a href="#opiniones" class="text-coffee hover:text-[#70585B] transition-colors py-1 block">Opiniones comunitarias</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact column details -->
+      <div>
+        <h4 class="font-heading-sans text-xs font-bold uppercase tracking-wider text-[#70585B] mb-4">Ubicación y Fono</h4>
+        <ul class="space-y-2 text-xs font-heading-sans font-bold text-coffee">
+          <li class="flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[#70585B]"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Bucaramanga, Colombia
+          </li>
+          <li class="flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[#70585B]"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +57 (607) 645-1234
+          </li>
+          <li class="flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[#70585B]"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            reposteria@deliciasdelayer.co
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Rights metadata bar -->
+    <div class="max-w-7xl mx-auto pt-8 border-t border-[#FCF7F2] flex flex-col md:flex-row justify-between items-center text-[10px] font-heading-sans font-extrabold tracking-wider text-coffee-light uppercase">
+      <p>© 2026 Delicias del Ayer. Todos los derechos reservados. Bucaramanga, Colombia.</p>
+      <div class="flex gap-6 mt-4 md:mt-0">
+        <a href="#" class="hover:text-coffee transition-colors">Privacidad</a>
+        <a href="#" class="hover:text-coffee transition-colors">Términos de servicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Entry Script Logic -->
+  <script src="./js/main.js"></script>
+</body>
+</html>

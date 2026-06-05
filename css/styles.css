@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Quicksand:wght@300..700&display=swap');
+
+:root {
+  --bg-cream: #FCF7F2;          /* Crema suave */
+  --bg-cream-dark: #F5EAE0;     /* Crema de fondo opcional y contenedores */
+  --text-coffee: #4A3537;       /* Marrón café texturizado */
+  --text-coffee-light: #7E6365; /* Marrón café sutil */
+  --pastel-rose: #FBDADB;       /* Rosa pastel */
+  --pastel-rose-dark: #70585B;  /* Rosa chocolate primario */
+  --pastel-mint: #E1F2F2;       /* Menta pastel */
+  --pastel-mint-dark: #3B6568;  /* Azul mentolado */
+  --accent-gold: #D6973E;       /* Dorado para estrellas y favoritos */
+  --accent-green: #37A174;      /* Verde para "Abierto ahora" */
+  --radius-pronounce: 3rem;     /* Deliberate curved curves */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-rounded: 'Quicksand', system-ui, sans-serif;
+}
+
+/* Global resets and colors override */
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-coffee);
+  font-family: var(--font-rounded);
+  overflow-x: hidden;
+}
+
+/* Typography styles */
+.font-heading-serif {
+  font-family: var(--font-serif);
+}
+
+.font-heading-sans {
+  font-family: var(--font-sans);
+}
+
+.font-reading {
+  font-family: var(--font-rounded);
+}
+
+/* Texturized backgrounds */
+.texturized-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.texturized-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.02;
+  background-image: radial-gradient(var(--text-coffee) 0.5px, transparent 0.5px),
+                    radial-gradient(var(--text-coffee) 0.5px, #fff 0.5px);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+  pointer-events: none;
+}
+
+/* Rounded elements */
+.rounded-pronounce {
+  border-radius: var(--radius-pronounce);
+}
+
+.rounded-card {
+  border-radius: 2rem;
+}
+
+/* Interactive item animation effects */
+.hover-card-effect {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-card-effect:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(74, 53, 55, 0.08);
+}
+
+/* Custom interactive active navigation link styles */
+.navbar-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.navbar-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: var(--text-coffee);
+  transition: width 0.3s ease;
+}
+
+.navbar-link:hover::after,
+.navbar-link.active::after {
+  width: 100%;
+}
+
+/* Heart pulsing animation on click */
+@keyframes heartBeat {
+  0% { transform: scale(1); }
+  14% { transform: scale(1.3); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.3); }
+  70% { transform: scale(1); }
+}
+
+.animate-pulse-on-click {
+  animation: heartBeat 0.8s ease-in-out;
+}
+
+/* Floating animation for badge star cards */
+@keyframes floating {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+.floating-badge {
+  animation: floating 4s ease-in-out infinite;
+}
+
+/* Star selection transition for reviews list */
+.interactive-star {
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.interactive-star:hover {
+  transform: scale(1.25);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-cream-dark);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-coffee-light);
+}
+
+/* Toggle custom styling peer unchecked/checked */
+.toggle-switch-peer:checked ~ .toggle-switch-bg {
+  background-color: var(--pastel-mint-dark);
+}
+
+.toggle-switch-peer:checked ~ .toggle-switch-bg .toggle-switch-circle {
+  transform: translateX(1.25rem);
+}

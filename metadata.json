@@ -1,0 +1,6 @@
+{
+  "name": "Delicias del Ayer",
+  "description": "Recetas artesanales tradicionales que despiertan recuerdos en Bucaramanga.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
