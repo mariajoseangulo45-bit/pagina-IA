@@ -1,5 +1,5 @@
 // Delicias del Ayer - Core Vanilla JavaScript Engine
-
+const imagenURL = rev.imagenURL || "https://via.placeholder.com/80";
 document.addEventListener('DOMContentLoaded', () => {
   // State variables
   let cartCount = 0;
@@ -428,6 +428,9 @@ document.addEventListener('DOMContentLoaded', () => {
             <p class="font-heading-sans text-sm font-bold text-[#4A3537]">${rev.nombre}</p>
             <p class="text-[10px] text-[#7E6365] font-semibold tracking-wider uppercase">Cliente de la Sesión</p>
           </div>
+           <div class="flex items-center gap-3">
+    <img src="${rev.imagenes}" alt="${nombre}" class="w-10 h-10 rounded-full border border-[#70585B]/20 object-cover" />
+    <div>
         </div>
       `;
       reviewsContainer.appendChild(reviewCard);
